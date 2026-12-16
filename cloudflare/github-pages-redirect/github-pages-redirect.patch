@@ -24,7 +24,7 @@ index c5e69ac..aeb7aa4 100644
 +  <link rel="canonical" href="https://NEW-SITE-HOST/free-sample/">
 +  <meta http-equiv="refresh" content="0; url=https://NEW-SITE-HOST/free-sample/">
 +  <meta name="robots" content="noindex">
-+  <script>location.replace("https://NEW-SITE-HOST/free-sample/" + location.search + location.hash);<\/script>
++  <script>location.replace("https://NEW-SITE-HOST/free-sample/" + location.search + location.hash);</script>
  </head>
  <body>
 -  <a class="skip" href="#sample">Skip to the free sample</a>
@@ -131,7 +131,7 @@ index eca616d..45e8d7f 100644
 +  <link rel="canonical" href="https://NEW-SITE-HOST/">
 +  <meta http-equiv="refresh" content="0; url=https://NEW-SITE-HOST/">
 +  <meta name="robots" content="noindex">
-+  <script>location.replace("https://NEW-SITE-HOST/" + location.search + location.hash);<\/script>
++  <script>location.replace("https://NEW-SITE-HOST/" + location.search + location.hash);</script>
  </head>
  <body>
 -  <a class="skip" href="#try">Skip to the coloring page</a>
