@@ -1,6 +1,6 @@
 // Starts Stripe Checkout for the printable PDFs.
 (function () {
-  var API = "https://coldsun-checkout.vercel.app";
+  var API = ""; // same origin: the Worker serves the site and /api/*
   var buttons = document.querySelectorAll(".pdf-buy");
   var status = document.getElementById("pdf-status");
   buttons.forEach(function (btn) {

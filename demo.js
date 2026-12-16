@@ -391,7 +391,8 @@ function stepPage(delta) {
   pageSelect.dispatchEvent(new Event("change"));
 }
 
-const shareLink = "https://coldsun-lab.github.io/color-in-3d/";
+// Share the address the site is actually served from (works on any host).
+const shareLink = new URL("./", location.href).href;
 let toastTimer = 0;
 
 function pageIsZh() {
@@ -472,7 +473,7 @@ async function renderSharePng() {
   ctx.fillText("Color in 3D Together", width / 2, height - 122);
   ctx.fillStyle = "#55483e";
   ctx.font = "700 22px Inter, sans-serif";
-  ctx.fillText("coldsun-lab.github.io/color-in-3d", width / 2, height - 84);
+  ctx.fillText(new URL("./", location.href).href.replace(/^https?:\/\//, "").replace(/\/$/, ""), width / 2, height - 84);
   const dots = ["#F94C3E", "#00A99A", "#2A56E8", "#FFC400"];
   const dot = 16;
   const gap = 14;

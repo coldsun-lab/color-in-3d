@@ -38,7 +38,7 @@
 
   <script>
   (function () {
-    var API = "https://coldsun-checkout.vercel.app";
+    var API = ""; // same origin: the Worker serves the site and /api/*
     var title = document.getElementById("ty-title");
     var text = document.getElementById("ty-text");
     var id = new URLSearchParams(location.search).get("session_id") || "";
