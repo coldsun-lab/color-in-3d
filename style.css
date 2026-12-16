@@ -583,3 +583,27 @@ figcaption, .sheet figcaption {
   .mobile-swatches .chip { width: 24px; height: 24px; }
   .mobile-swatches .add-chip { font-size: 16px; }
 }
+
+/* Printable PDF section */
+.pdf-grid { display: grid; gap: 1rem; }
+.pdf-card {
+  padding: 1.4rem 1.4rem 1.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.pdf-card h3 { margin: 0 0 0.4rem; font-size: 1.3rem; }
+.pdf-card .price { margin: 0 0 0.6rem; }
+.pdf-card p { margin-top: 0; }
+.pdf-buy { border: 0; min-width: min(100%, 240px); font: inherit; font-weight: 700; }
+.pdf-buy:disabled { opacity: 0.6; cursor: progress; }
+.pdf-status { min-height: 1.4em; margin: 0.8rem 0 0; color: var(--coral); }
+.pdf-status:empty { display: none; }
+.pdf-note { color: var(--muted); font-size: 0.92rem; }
+@media (min-width: 720px) { .pdf-grid { grid-template-columns: 1fr 1fr; gap: 1.4rem; } }
+
+/* Thank-you / download page */
+.ty-main { padding: 2.5rem 0 4rem; max-width: 680px; }
+.ty-main h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 1rem; }
+.ty-actions { margin: 1.4rem 0 0.6rem; display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.ty-note { color: var(--muted); font-size: 0.92rem; }

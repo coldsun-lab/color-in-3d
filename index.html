@@ -47,6 +47,7 @@
   }
   </script>
   <script type="module" src="demo.js"></script>
+  <script src="pdf-checkout.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#try">Skip to the coloring page</a>
@@ -331,6 +332,33 @@
           <p class="lede">“Everything is relative.” One coloring page from the book, at 8.5 × 11 inches. No form, no account, no tracking.</p>
           <a class="ghost" href="sample/everything-is-relative.pdf" download="color-in-3d-together-sample.pdf">Download the page (PDF)</a>
         </div>
+      </div>
+    </section>
+
+    <section class="block" id="pdf">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="eyebrow">Printable PDF</p>
+          <h2>Buy the printable PDF</h2>
+          <p class="lede">Want to print at home? Get the PDF, print the pages you like, and color. Good for anywhere the paperback is hard to get.</p>
+        </div>
+        <div class="pdf-grid">
+          <article class="pdf-card">
+            <h3>Starter Pack</h3>
+            <p class="price"><span class="price-amount">$5.99</span> <span class="price-note">PDF</span></p>
+            <p>8 coloring pages from the book, ready to print on US Letter.</p>
+            <button type="button" class="buy pdf-buy" data-product="starter">Buy the Starter Pack</button>
+          </article>
+          <article class="pdf-card">
+            <h3>Full PDF</h3>
+            <p class="price"><span class="price-amount">$11.99</span> <span class="price-note">PDF</span></p>
+            <p>All 32 coloring pages, without the blank backs, plus the intro pages and the Which Colorer Are You? quiz.</p>
+            <button type="button" class="buy pdf-buy" data-product="full">Buy the Full PDF</button>
+          </article>
+        </div>
+        <p class="pdf-status" id="pdf-status" role="status"></p>
+        <p class="pdf-note">Secure checkout by Stripe. Your download link shows up right after payment. For personal and household printing. Prefer paper? <a class="textlink" href="https://www.amazon.com/dp/B0HSJ2X2YC">Get the paperback on Amazon</a>.</p>
+        <noscript><p>Buying the PDF needs JavaScript. The paperback is on <a href="https://www.amazon.com/dp/B0HSJ2X2YC">Amazon</a>.</p></noscript>
       </div>
     </section>
 

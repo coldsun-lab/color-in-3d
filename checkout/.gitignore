@@ -1,0 +1,4 @@
+private/*.pdf
+.vercel
+node_modules
+.env*
