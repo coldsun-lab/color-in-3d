@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Color in 3D Together | Geometric Coloring Book</title>
   <meta name="description" content="Color in 3D Together is an isometric coloring book for kids 6+ and adults. 80 pages, 8.5×11 in, paperback $9.99. Try a page in the browser, then buy it on Amazon.">
-  <link rel="canonical" href="https://coldsun-lab.github.io/color-in-3d/">
+  <link rel="canonical" href="https://color-in-3d.coldsun.workers.dev/">
   <meta name="theme-color" content="#FFF6E8">
   <meta property="og:type" content="book">
   <meta property="og:site_name" content="Color in 3D Together">
   <meta property="og:title" content="Color in 3D Together">
   <meta property="og:description" content="Geometric shapes coloring book for kids and adults. Relaxing 3D designs, ages 6+. Paperback $9.99. Try a page before you buy.">
-  <meta property="og:url" content="https://coldsun-lab.github.io/color-in-3d/">
-  <meta property="og:image" content="https://coldsun-lab.github.io/color-in-3d/assets/og.jpg">
+  <meta property="og:url" content="https://color-in-3d.coldsun.workers.dev/">
+  <meta property="og:image" content="https://color-in-3d.coldsun.workers.dev/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Color in 3D Together, a geometric coloring book. Paperback $9.99. Isometric blocks in coral, blue, teal, and yellow.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Color in 3D Together">
   <meta name="twitter:description" content="Geometric shapes coloring book for kids and adults. Relaxing 3D designs, ages 6+. Paperback $9.99. Try a page before you buy.">
-  <meta name="twitter:image" content="https://coldsun-lab.github.io/color-in-3d/assets/og.jpg">
+  <meta name="twitter:image" content="https://color-in-3d.coldsun.workers.dev/assets/og.jpg">
   <meta name="twitter:image:alt" content="Color in 3D Together, a geometric coloring book. Paperback $9.99. Isometric blocks in coral, blue, teal, and yellow.">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preload" as="image" href="assets/cover.webp" type="image/webp">
@@ -35,8 +35,8 @@
     "numberOfPages": 80,
     "isbn": "9798143990401",
     "description": "Geometric Shapes Coloring Book for Kids and Adults. Relaxing 3D Designs, Ages 6+.",
-    "image": "https://coldsun-lab.github.io/color-in-3d/assets/cover.jpg",
-    "url": "https://coldsun-lab.github.io/color-in-3d/",
+    "image": "https://color-in-3d.coldsun.workers.dev/assets/cover.jpg",
+    "url": "https://color-in-3d.coldsun.workers.dev/",
     "publisher": "Independently published",
     "offers": {
       "@type": "Offer",
@@ -47,6 +47,7 @@
   }
   </script>
   <script type="module" src="demo.js"></script>
+  <script src="pdf-checkout.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#try">Skip to the coloring page</a>
@@ -331,6 +332,33 @@
           <p class="lede">“Everything is relative.” One coloring page from the book, at 8.5 × 11 inches. No form, no account, no tracking.</p>
           <a class="ghost" href="sample/everything-is-relative.pdf" download="color-in-3d-together-sample.pdf">Download the page (PDF)</a>
         </div>
+      </div>
+    </section>
+
+    <section class="block" id="pdf">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="eyebrow">Printable PDF</p>
+          <h2>Buy the printable PDF</h2>
+          <p class="lede">Want to print at home? Get the PDF, print the pages you like, and color. Good for anywhere the paperback is hard to get.</p>
+        </div>
+        <div class="pdf-grid">
+          <article class="pdf-card">
+            <h3>Starter Pack</h3>
+            <p class="price"><span class="price-amount">$5.99</span> <span class="price-note">PDF</span></p>
+            <p>8 coloring pages from the book, ready to print on US Letter.</p>
+            <button type="button" class="buy pdf-buy" data-product="starter">Buy the Starter Pack</button>
+          </article>
+          <article class="pdf-card">
+            <h3>Full PDF</h3>
+            <p class="price"><span class="price-amount">$7.99</span> <span class="price-note">PDF</span></p>
+            <p>All 32 coloring pages, without the blank backs, plus the intro pages and the Which Colorer Are You? quiz.</p>
+            <button type="button" class="buy pdf-buy" data-product="full">Buy the Full PDF</button>
+          </article>
+        </div>
+        <p class="pdf-status" id="pdf-status" role="status"></p>
+        <p class="pdf-note">Secure checkout by Stripe. Your download link shows up right after payment. For personal and household printing. Prefer paper? <a class="textlink" href="https://www.amazon.com/dp/B0HSJ2X2YC">Get the paperback on Amazon</a>.</p>
+        <noscript><p>Buying the PDF needs JavaScript. The paperback is on <a href="https://www.amazon.com/dp/B0HSJ2X2YC">Amazon</a>.</p></noscript>
       </div>
     </section>
 

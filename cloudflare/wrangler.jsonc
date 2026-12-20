@@ -1,0 +1,21 @@
+{
+  // Cold Sun - Color in 3D Together: product site + Stripe checkout as one Cloudflare Worker with Static Assets.
+  "name": "color-in-3d",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Every request goes through the Worker first, so it can refuse any path that looks like a paid PDF.
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "rules": [
+    // Bundle the paid PDFs into the Worker script itself (they are never in the assets directory).
+    { "type": "Data", "globs": ["**/*.pdf"], "fallthrough": false }
+  ],
+  "observability": { "enabled": false }
+}
