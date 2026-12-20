@@ -768,9 +768,9 @@ figcaption, .sheet figcaption {
   .format-pdf .pdf-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
 }
 
-/* ===== Cold Sun studio: Nordic / far-north direction =====
-   Palette roles are CSS variables so a direction can be swapped by redefining :root.
-   Default = Direction A "Fjord Studio" (recommended). */
+/* ===== Cold Sun studio: Nordic / far-north direction (typography, corners, spacing) =====
+   Colors are the original live-site palette from the :root block at the top of this file
+   (Liang, 19 Dec 2026: keep the current colors). Only the new structural variables are added here. */
 @font-face {
   font-family: "Familjen Grotesk";
   src: url("assets/fonts/familjen-grotesk.woff2") format("woff2");
@@ -787,28 +787,14 @@ figcaption, .sheet figcaption {
 }
 
 :root {
-  color-scheme: light;
-  --bg: #F3F6F8;          /* background: cool snow-light grey */
-  --paper: #FFFFFF;       /* surface: cards */
-  --ink: #14212B;         /* text: deep polar ink */
-  --muted: #4B5A66;       /* secondary text: slate */
-  --accent: #163A5F;      /* primary action / links / focus: fjord blue */
-  --accent-hover: #0F2B48;
-  --on-accent: #FFFFFF;   /* text on primary action */
-  --kicker: #2F6F8F;       /* small labels: glacier blue */
-  --rule: #D6DEE4;        /* borders: ice line */
-  --marker: #2F6F8F;      /* list markers */
-  --tint: #E9EFF3;        /* nested surface inside a card */
   --radius: 4px;
   --font-display: "Familjen Grotesk", "Instrument Sans", system-ui, sans-serif;
   --font-text: "Instrument Sans", system-ui, sans-serif;
 }
 
-html { background: var(--bg); }
 body {
   font-family: var(--font-text);
   color: var(--ink);
-  background: var(--bg);
   font-size: 1rem;
   line-height: 1.55;
 }
@@ -828,43 +814,26 @@ h3 { letter-spacing: -0.012em; }
   font-size: 0.74rem;
   letter-spacing: 0.16em;
 }
-.card-kicker { color: var(--kicker); }
 .section-title { font-family: var(--font-display); }
 
 /* Header */
-.topbar { background: var(--bg); border-bottom-color: var(--rule); }
 .wordmark { letter-spacing: -0.015em; }
 
 /* Buttons: precise, slightly squared studio corners instead of pills */
 .buy, .ghost { border-radius: var(--radius); }
-.buy { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.buy:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-.ghost { color: var(--ink); border-color: var(--ink); background: transparent; }
-.ghost:hover { background: var(--paper); }
 .buy-compact { padding: 8px 16px; }
 .textlink { text-underline-offset: 3px; }
-button:focus-visible, select:focus-visible, .swatch:has(input:focus-visible),
-.buy:focus-visible, .ghost:focus-visible, .textlink:focus-visible, .wordmark:focus-visible, .skip:focus {
-  outline-color: var(--accent);
-}
-.skip { background: var(--paper); }
 
 /* Product imagery: no shadow behind the book cover or the drawing sheets */
 .cover img, #stage { box-shadow: none; }
 
 /* Cards and panels: quieter corners, hairline borders */
-.stats li, .cards article, .types li { border-radius: 6px; background: var(--paper); }
-.free-card, .format-card { border-radius: 6px; background: var(--paper); }
-.format-pdf .pdf-card { border-radius: 4px; background: var(--tint); }
+.stats li, .cards article, .types li { border-radius: 6px; }
+.free-card, .format-card { border-radius: 6px; }
+.format-pdf .pdf-card { border-radius: 4px; }
 .format-pdf .pdf-card-full { border-color: var(--ink); }
 .pill-label { border-radius: 3px; }
-.facts li::before { background: var(--marker); }
-.ghost.pdf-buy:hover { background: var(--paper); }
-.pdf-status { color: var(--accent); }
 .demo-block { border-top: 1px solid var(--rule); }
-
-/* Hero: a studio-style product label row */
-.hero .eyebrow { color: var(--muted); }
 
 /* More air between sections on large screens */
 @media (min-width: 880px) {
@@ -874,7 +843,6 @@ button:focus-visible, select:focus-visible, .swatch:has(input:focus-visible),
 
 /* Demo share button: match the studio button corners (demo swatches and mode controls unchanged) */
 .share { border-radius: var(--radius); }
-.share:hover { background: var(--accent-hover); }
 
 /* Free-option cards on phones: give the text the full width, thumbnail small at the top */
 @media (max-width: 520px) {
@@ -884,4 +852,61 @@ button:focus-visible, select:focus-visible, .swatch:has(input:focus-visible),
   .free-card h3, .free-copy > p:not(.card-kicker), .free-cta, .free-alt { grid-column: 1 /-1; }
   .free-card h3 { margin-top: 0.8rem; }
   .free-copy .card-kicker { align-self: center; margin: 0; }
+}
+
+/* "Other Amazon stores": a small disclosure under the Amazon button (original palette) */
+.amazon-stores { margin-top: 0.75rem; font-size: 0.9rem; color: var(--muted); }
+.amazon-stores summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 4px 0;
+}
+.amazon-stores summary::-webkit-details-marker { display: none; }
+.amazon-stores summary::after {
+  content: "";
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.15s;
+}
+.amazon-stores[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+.amazon-stores summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.amazon-stores ul {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 10px;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.5rem;
+  text-align: left;
+}
+.amazon-stores li a {
+  display: block;
+  padding: 6px 8px;
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.25;
+}
+.amazon-stores li a:hover { background: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
+.amazon-stores li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.amazon-stores .store-domain { display: block; font-size: 0.78rem; color: var(--muted); }
+.amazon-stores li[aria-current="true"] a { font-weight: 700; }
+.amazon-stores li[aria-current="true"] .store-domain::after { content: " · your store"; font-weight: 400; font-size: 0.78rem; color: var(--muted); }
+.format-action .amazon-stores { text-align: center; }
+.fs-buy .amazon-stores { margin-top: 0.8rem; }
+.fs-buy .amazon-stores ul { max-width: 420px; }
+@media (min-width: 520px) {
+  .fs-buy .amazon-stores ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
