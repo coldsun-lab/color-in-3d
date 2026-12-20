@@ -1,0 +1,47 @@
+.fs-main {
+  display: grid;
+  gap: 2rem;
+  padding: 2rem 0 3rem;
+  align-items: start;
+}
+.fs-title {
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: none;
+  margin: 0 0 1rem;
+}
+.fs-actions { margin-top: 1.4rem; }
+.fs-download { min-width: min(100%, 300px); }
+.fs-note { margin-top: 0.6rem; color: var(--muted); font-size: 0.9rem; }
+.fs-buy {
+  margin-top: 2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rule);
+}
+.fs-buy-title {
+  font-family: Inter, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+}
+.fs-buy .price { margin-top: 0.8rem; }
+.fs-buy-btn { margin-top: 0.7rem; min-width: min(100%, 260px); }
+.fs-links { margin-top: 1.4rem; }
+.fs-preview { margin: 0; }
+.fs-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  background: white;
+}
+@media (min-width: 820px) {
+  .fs-main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    gap: 3.5rem;
+    padding-top: 3rem;
+  }
+  .fs-preview { position: sticky; top: calc(var(--header-h) + 24px); }
+}

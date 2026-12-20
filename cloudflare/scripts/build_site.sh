@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Builds cloudflare/dist (the public static site) and copies the paid PDFs into cloudflare/private
+# Builds cloudflare/dist (the public static site) from cloudflare/site/ and copies the paid PDFs into cloudflare/private
 # (bundled into the Worker, never into dist). Safe to rerun.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"   # cloudflare/
-REPO="$(dirname "$HERE")"
+SITE="$HERE/site"   # cloudflare/site: the product site. Repo-root index.html and free-sample/index.html are the GitHub Pages redirects.
 PDF_SRC="${PDF_SRC:-/workspace/coldsun-stripe-build/pdfs}"
 
 DIST="$HERE/dist"
 rm -rf "$DIST"
 mkdir -p "$DIST"
 for item in index.html style.css demo.js pdf-checkout.js assets pages sample free-sample thanks; do
-  cp -R "$REPO/$item" "$DIST/"
+  cp -R "$SITE/$item" "$DIST/"
 done
 
 mkdir -p "$HERE/private"
