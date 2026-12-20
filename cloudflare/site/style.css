@@ -910,3 +910,147 @@ h3 { letter-spacing: -0.012em; }
 @media (min-width: 520px) {
   .fs-buy .amazon-stores ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ===== Reference preview (branch reference-preview, 19 Dec 2026) =====
+   Direction from Liang's Pinterest "References" board, especially the isometric letter:
+   one focal point per section, generous even margins, few colors, flat surfaces.
+   Base stays the book's palette (#fff6e8 background, ink #161817, accent blue #1a2fa8).
+   The reference's salmon and sage appear only as small details; the label tones are
+   darkened versions of them so small text passes WCAG AA on the warm background.
+   Scoped to body.ref-preview (the home page only). Fonts unchanged. */
+
+.ref-preview {
+  --sage: #6c8f7b;        /* reference sage, small marks */
+  --salmon: #f1a09f;      /* reference salmon, small marks */
+  --sage-ink: #466554;    /* sage darkened for small labels, 6.0:1 on #fff6e8 */
+  --salmon-ink: #9c4a47;  /* salmon darkened for small labels, 5.6:1 on #fff6e8 */
+  --hairline: #e3d8c6;
+}
+
+/* Small labels: letterspaced, sage; labels inside cards: deep salmon */
+.ref-preview .eyebrow { color: var(--sage-ink); font-weight: 600; }
+.ref-preview .card-kicker { color: var(--salmon-ink); }
+.ref-preview .section-title { color: var(--sage-ink); }
+
+/* Hero marks: two small squares, salmon and sage, instead of four bright colors */
+.ref-preview .dots { gap: 5px; }
+.ref-preview .dots span { width: 8px; height: 8px; }
+.ref-preview .dots span:nth-child(1) { background: var(--salmon); }
+.ref-preview .dots span:nth-child(2) { background: var(--sage); }
+
+/* Header: same sticky behavior, lighter rule */
+.ref-preview .topbar { border-bottom-color: var(--hairline); }
+
+/* Hero: title and buying actions on the left, the cover on the right as the one image,
+   with more space around both. Mobile keeps the centered stack. */
+.ref-preview .hero { padding: 2.4rem 0 3rem; }
+.ref-preview .hero-copy .subtitle { color: var(--muted); }
+.ref-preview .cover img { border: 1px solid var(--hairline); }
+@media (max-width: 879px) {
+  .ref-preview .hero { text-align: center; }
+  .ref-preview .hero-buy { display: flex; flex-direction: column; align-items: center; }
+  .ref-preview .hero-price, .ref-preview .hero-actions, .ref-preview .dots { justify-content: center; }
+  .ref-preview .cover { margin: 2.4rem auto 0; width: min(100%, 320px); }
+}
+
+/* Sections: centered headings, more air */
+.ref-preview .block { border-top-color: var(--hairline); padding: 3.4rem 0; }
+.ref-preview .block-head { text-align: center; max-width: 38rem; margin: 0 auto 2.2rem; }
+.ref-preview .block-head .lede { margin-inline: auto; }
+.ref-preview h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+
+/* What's inside: open columns with hairlines instead of boxes */
+.ref-preview .stats { gap: 0 28px; margin-bottom: 2rem; }
+.ref-preview .stats li {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-radius: 0;
+  padding: 12px 0 0;
+  text-align: center;
+  color: var(--muted);
+}
+.ref-preview .stats strong { color: var(--ink); font-size: 1.6rem; font-weight: 500; }
+.ref-preview .copy-grid { max-width: 38rem; margin-inline: auto; text-align: center; gap: 1rem; }
+.ref-preview .copy-grid p { max-width: none; }
+
+/* Colorer types: flat plates, hairline edges, no boxes */
+.ref-preview .types { gap: 28px 40px; }
+.ref-preview .types li {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
+  padding: 18px 0 0;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.ref-preview .types .letter { color: var(--sage-ink); }
+
+/* Pages: even spacing, thin frames */
+.ref-preview .gallery { gap: 22px 20px; }
+.ref-preview .gallery img { border-color: var(--hairline); }
+.ref-preview .gallery figcaption { text-align: center; margin-top: 10px; }
+
+/* Who it's for: three open columns */
+.ref-preview .cards { gap: 28px 40px; }
+.ref-preview .cards article {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
+  padding: 16px 0 0;
+}
+
+/* Free trial: each option is a plate with its drawing centered on top */
+.ref-preview .free-grid { gap: 36px 48px; }
+.ref-preview .free-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  grid-template-columns: none;
+}
+.ref-preview .free-visual { width: min(58%, 190px); border-color: var(--hairline); margin: 0 auto 1.3rem; }
+.ref-preview .free-copy { align-items: center; width: 100%; }
+.ref-preview .free-copy > p { max-width: 26rem; }
+.ref-preview .free-cta { margin-top: 1.1rem; }
+.ref-preview .demo-block { margin-top: 3.4rem; padding-top: 2.8rem; border-top: 1px solid var(--hairline); }
+.ref-preview .demo-head { text-align: center; max-width: 36rem; margin: 0 auto 1.8rem; }
+
+/* Buy: quiet flat cards, hairline frames */
+.ref-preview .buy-tagline { color: var(--sage-ink); font-size: 1rem; letter-spacing: 0.02em; font-weight: 500; }
+.ref-preview .format-card { border-color: var(--hairline); border-radius: 4px; padding: 1.8rem 1.8rem 1.9rem; }
+.ref-preview .format-pdf .pdf-card { border-color: var(--hairline); border-radius: 3px; }
+.ref-preview .format-pdf .pdf-card-full { border-color: var(--ink); }
+.ref-preview .facts li::before { background: var(--sage); width: 6px; height: 6px; }
+.ref-preview .pill-label { border-color: var(--sage-ink); color: var(--sage-ink); }
+.ref-preview .site-footer { border-top-color: var(--hairline); text-align: center; padding: 2.2rem 0 3rem; }
+
+@media (min-width: 700px) {
+  .ref-preview .free-card { grid-template-columns: none; padding: 0; }
+}
+
+@media (min-width: 880px) {
+  .ref-preview .hero { padding: 5rem 0 5.5rem; column-gap: 80px; grid-template-columns: minmax(0, 1fr) minmax(300px, 0.86fr); }
+  .ref-preview .cover { padding: 0 12px; }
+  .ref-preview .block { padding: 6rem 0; }
+  .ref-preview .block-head { margin-bottom: 3rem; }
+}
+
+@media (max-width: 520px) {
+  .ref-preview .free-card { display: flex; grid-template-columns: none; }
+  .ref-preview .free-visual { width: min(56%, 170px); }
+  .ref-preview .free-copy { display: flex; }
+  .ref-preview .free-card h3 { margin-top: 0; }
+  .ref-preview .free-copy .card-kicker { align-self: center; }
+  .ref-preview .free-cta { width: auto; min-width: min(100%, 240px); }
+  .ref-preview .stats { gap: 18px 20px; }
+  .ref-preview .format-card { padding: 1.4rem 1.1rem 1.5rem; }
+}
+
