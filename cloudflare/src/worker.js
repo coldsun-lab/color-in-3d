@@ -16,7 +16,7 @@ const PRODUCTS = {
   full: {
     name: "Cold Sun \u2013 Color in 3D Together Full PDF (all 32 coloring pages)",
     description: "Printable PDF. All 32 isometric coloring pages without the blank backs, plus the intro pages and a personal-use licence page. US Letter.",
-    amount: 1199,
+    amount: 799,
     file: "cold-sun-color-in-3d-together-full-pdf.pdf",
     data: fullPdf,
   },
