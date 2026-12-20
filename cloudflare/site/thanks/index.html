@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Thanks | Color in 3D Together</title>
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/familjen-grotesk.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/instrument-sans.woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="wordmark" href="../">
+        <span class="wordmark-full">Color in 3D Together</span>
+        <span class="wordmark-short">Color in 3D</span>
+      </a>
+      <a class="buy buy-compact" href="../#buy">Buy</a>
+    </div>
+  </header>
+
+  <main class="wrap ty-main">
+    <p class="eyebrow">Printable PDF</p>
+    <h1 id="ty-title">Checking your order…</h1>
+    <p class="lede" id="ty-text">One moment.</p>
+    <div class="ty-actions" id="ty-actions" hidden>
+      <a class="buy" id="ty-download" href="#" download>Download your PDF</a>
+    </div>
+    <p class="ty-note" id="ty-note" hidden>Print at 100% (Actual size) on US Letter paper. Keep this page or your Stripe receipt, so you can download again. For personal and household printing only, please don't share the file.</p>
+    <p class="fs-links"><a class="textlink" href="../">Back to Color in 3D Together</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Color in 3D Together · by Cold Sun</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var API = ""; // same origin: the Worker serves the site and /api/*
+    var title = document.getElementById("ty-title");
+    var text = document.getElementById("ty-text");
+    var id = new URLSearchParams(location.search).get("session_id") || "";
+    function fail(t, msg) { title.textContent = t; text.textContent = msg; }
+    if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)) {
+      fail("No order found", "This page opens after checkout. If you bought a PDF, use the link from the checkout page.");
+      return;
+    }
+    fetch(API + "/api/download?probe=1&session_id=" + encodeURIComponent(id))
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) {
+          fail("We couldn't confirm this order", (res.d && res.d.error) || "Please try again in a minute.");
+          return;
+        }
+        title.textContent = "Thanks! Your PDF is ready.";
+        text.textContent = res.d.product === "starter"
+          ? "Starter Pack: 8 coloring pages, plus a personal-use licence page."
+          : "Full PDF: all 32 coloring pages, plus the intro pages and a personal-use licence page.";
+        var a = document.getElementById("ty-download");
+        a.href = API + "/api/download?session_id=" + encodeURIComponent(id);
+        a.setAttribute("download", res.d.file);
+        document.getElementById("ty-actions").hidden = false;
+        document.getElementById("ty-note").hidden = false;
+      })
+      .catch(function () { fail("Something went wrong", "Please reload this page in a minute. Your payment is safe."); });
+  })();
+  </script>
+</body>
+</html>

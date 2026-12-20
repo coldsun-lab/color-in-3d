@@ -4,6 +4,7 @@
 
 import starterPdf from "../private/cold-sun-color-in-3d-together-starter-pack.pdf";
 import fullPdf from "../private/cold-sun-color-in-3d-together-full-pdf.pdf";
+import { localizeAmazonLinks } from "./amazon.js";
 
 const PRODUCTS = {
   starter: {
@@ -161,6 +162,15 @@ export default {
     // Defense in depth: the paid PDFs are not in the assets directory at all, but refuse such paths anyway.
     if (looksLikePaidPdf(path)) return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
 
-    return env.ASSETS.fetch(request);
+    const asset = await env.ASSETS.fetch(request);
+    if (request.method !== "GET") return asset;
+    // Point Amazon links at the visitor's local Amazon store (country from Cloudflare).
+    let country = request.cf && request.cf.country;
+    // Local preview only (wrangler dev on localhost): ?amazon_country=DE simulates a visitor country.
+    // Ignored on the deployed site, where the country always comes from Cloudflare.
+    if ((url.hostname === "localhost" || url.hostname === "127.0.0.1") && url.searchParams.has("amazon_country")) {
+      country = url.searchParams.get("amazon_country");
+    }
+    return localizeAmazonLinks(asset, country);
   },
 };
