@@ -1054,3 +1054,13 @@ h3 { letter-spacing: -0.012em; }
   .ref-preview .format-card { padding: 1.4rem 1.1rem 1.5rem; }
 }
 
+
+/* ===== Markup edits (19 Dec 2026) =====
+   1. Free-trial drawings: colored, no frame, no white plate. */
+.ref-preview .free-visual { border: 0; background: transparent; border-radius: 0; }
+.ref-preview .free-visual img { object-fit: contain; }
+/* 2. Selected coloring-mode button: book-cover bright orange instead of blue.
+   Label/icon in ink, since white on this orange is only 3.2:1. */
+.ref-preview .modes button[aria-pressed="true"],
+.ref-preview .mode-icons button[aria-pressed="true"] { background: #e07400; border-color: #e07400; color: var(--ink); }
+.ref-preview .modes button:hover, .ref-preview #shuffle:hover { border-color: #e07400; }
